@@ -1,0 +1,7 @@
+check_id,check_name,rows_tested,problems,why_it_matters
+1,One row per bank per month,11476,0,Duplicates would double count loans
+2,No blank or negative home loans,11476,0,Blanks and negatives would change every share
+3,Loan types add up to total loans,11476,0,Shows the source is consistent (within $1 million)
+4,Every bank reports every month it is open,11476,0,Gaps would look like a sudden fall
+5,Every month has data,92,0,Missing months break yearly growth
+6,Banks that changed name are joined up,9,0,"Matched by ABN, so their history is not split"

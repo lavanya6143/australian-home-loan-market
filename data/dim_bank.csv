@@ -1,0 +1,147 @@
+bank_key,abn,bank_name,legal_name,previous_names,bank_group,first_month,last_month,months_reported,status
+1,48123123124,Commonwealth Bank,Commonwealth Bank of Australia,"",Big 4,2019-03-31,2026-10-31,92,Reporting
+2,33007457141,Westpac,Westpac Banking Corporation,"",Big 4,2019-03-31,2026-10-31,92,Reporting
+3,12004044937,NAB,National Australia Bank Limited,"",Big 4,2019-03-31,2026-10-31,92,Reporting
+4,11005357522,ANZ,Australia and New Zealand Banking Group Limited,"",Big 4,2019-03-31,2026-10-31,92,Reporting
+5,46008583542,Macquarie,Macquarie Bank Limited,"",Next 6,2019-03-31,2026-10-31,92,Reporting
+6,24000893292,ING,ING Bank (Australia) Limited,"",Next 6,2019-03-31,2026-10-31,92,Reporting
+7,11068049178,Bendigo and Adelaide,Bendigo and Adelaide Bank Limited,"",Next 6,2019-03-31,2026-10-31,92,Reporting
+8,66010831722,Suncorp Bank (Norfina),Norfina Limited,Suncorp-Metway Limited,Next 6,2019-03-31,2026-10-31,92,Reporting
+9,32009656740,Bank of Queensland,Bank of Queensland Limited,"",Next 6,2019-03-31,2026-10-31,92,Reporting
+10,48006434162,HSBC,HSBC Bank Australia Limited,"",Next 6,2019-03-31,2026-10-31,92,Reporting
+11,11087651125,Heritage and People's Choice,Heritage and People's Choice Limited,Australian Central Credit Union Ltd,Other banks,2019-03-31,2026-10-31,92,Reporting
+12,15081596009,AMP Bank,AMP Bank Limited,"",Other banks,2019-03-31,2026-10-31,92,Reporting
+13,96087651992,Newcastle Greater Mutual Group,Newcastle Greater Mutual Group Ltd,Newcastle Permanent Building Society Limited,Other banks,2019-03-31,2026-10-31,92,Reporting
+14,44087650959,Credit Union Australia,Credit Union Australia Ltd,"",Other banks,2019-03-31,2026-10-31,92,Reporting
+15,21087651607,Bank Australia,Bank Australia Limited,"",Other banks,2019-03-31,2026-10-31,92,Reporting
+16,30087650459,Teachers Mutual Bank,Teachers Mutual Bank Limited,"",Other banks,2019-03-31,2026-10-31,92,Reporting
+17,89067729195,MyState Bank,MyState Bank Limited,"",Other banks,2019-03-31,2026-10-31,92,Reporting
+18,15087651143,Beyond Bank Australia,Beyond Bank Australia Limited,"",Other banks,2019-03-31,2026-10-31,92,Reporting
+19,28110077622,Bank of China (Australia),Bank of China (Australia) Limited,"",Other banks,2019-03-31,2026-10-31,92,Reporting
+20,69087651876,Police & Nurses,Police & Nurses Limited,"",Other banks,2019-03-31,2026-10-31,92,Reporting
+21,92087651974,IMB,IMB Ltd,"",Other banks,2019-03-31,2026-10-31,92,Reporting
+22,57087651385,Defence Bank,Defence Bank Limited,"",Other banks,2019-03-31,2026-10-31,92,Reporting
+23,21087650360,Regional Australia Bank,Regional Australia Bank Ltd,"",Other banks,2019-03-31,2026-10-31,92,Reporting
+24,44087651769,Victoria Teachers,Victoria Teachers Limited,"",Other banks,2019-03-31,2026-10-31,92,Reporting
+25,77087651027,Queensland Country Bank,Queensland Country Bank Limited,"",Other banks,2019-03-31,2026-10-31,92,Reporting
+26,33087651661,Police Financial Services,Police Financial Services Limited,"",Other banks,2019-03-31,2026-10-31,92,Reporting
+27,95087650799,Police Bank,Police Bank Ltd,"",Other banks,2019-03-31,2026-10-31,92,Reporting
+28,72087650637,Unity Bank,Unity Bank Limited,G&C Mutual Bank Limited,Other banks,2019-03-31,2026-10-31,92,Reporting
+29,83087651054,Members Banking Group,Members Banking Group Limited,"",Other banks,2019-03-31,2026-10-31,92,Reporting
+30,48087649741,Australian Military Bank,Australian Military Bank Ltd,"",Other banks,2019-03-31,2026-10-31,92,Reporting
+31,44093488629,Bank of Sydney,Bank of Sydney Ltd,"",Other banks,2019-03-31,2026-10-31,92,Reporting
+32,80087649938,Community First Credit Union,Community First Credit Union Limited,"",Other banks,2019-03-31,2026-10-31,92,Reporting
+33,32087652088,B & E,B & E Ltd,B&E Ltd,Other banks,2019-03-31,2026-10-31,92,Reporting
+34,85051868556,Hume Bank,Hume Bank Limited,"",Other banks,2019-03-31,2026-10-31,92,Reporting
+35,36087651232,Credit Union SA,Credit Union SA Ltd,"",Other banks,2019-03-31,2026-10-31,92,Reporting
+36,11615995581,Judo Bank,Judo Bank Pty Ltd,"",Other banks,2019-04-30,2026-10-31,91,Reporting
+37,47087650093,Gateway Bank,Gateway Bank Ltd,"",Other banks,2019-03-31,2026-10-31,92,Reporting
+38,30087651205,Police Credit Union,Police Credit Union Limited,"",Other banks,2019-03-31,2026-10-31,92,Reporting
+39,94087651983,Maitland Mutual,Maitland Mutual Limited,"",Other banks,2019-03-31,2026-10-31,92,Reporting
+40,79087651036,QPCU,QPCU Limited,"",Other banks,2019-03-31,2026-10-31,92,Reporting
+41,82087650682,Southern Cross Credit Union,Southern Cross Credit Union Ltd,"",Other banks,2019-03-31,2026-10-31,92,Reporting
+42,91087651090,MOVEBANK,MOVEBANK LTD,Railways Credit Union Limited,Other banks,2019-03-31,2026-10-31,92,Reporting
+43,88087649910,Coastline Credit Union,Coastline Credit Union Limited,"",Other banks,2019-03-31,2026-10-31,92,Reporting
+44,63087651849,BNK Banking Corporation,BNK Banking Corporation Limited,"",Other banks,2019-03-31,2026-10-31,92,Reporting
+45,66087650173,Horizon Credit Union,Horizon Credit Union Ltd,"",Other banks,2019-03-31,2026-10-31,92,Reporting
+46,37002950745,Arab Bank Australia,Arab Bank Australia Limited,"",Other banks,2019-03-31,2026-10-31,92,Reporting
+47,48087651787,WAW Credit Union Co-Operative,WAW Credit Union Co-Operative Limited,"",Other banks,2019-03-31,2026-10-31,92,Reporting
+48,87087651509,Goulburn Murray Credit Union Co-operative,Goulburn Murray Credit Union Co-operative Limited,"",Other banks,2019-03-31,2026-10-31,92,Reporting
+49,54087650940,The Capricornian,The Capricornian Ltd,"",Other banks,2019-03-31,2026-10-31,92,Reporting
+50,98087651116,Warwick Credit Union,Warwick Credit Union Ltd,"",Other banks,2019-03-31,2026-10-31,92,Reporting
+51,36087650422,Northern Inland Credit Union,Northern Inland Credit Union Limited,"",Other banks,2019-03-31,2026-10-31,92,Reporting
+52,54087651750,Heartland Bank Australia,Heartland Bank Australia Limited,Challenger Bank Limited; MyLifeMyFinance Limited,Other banks,2019-03-31,2026-10-31,92,Reporting
+53,83087650244,Macarthur Credit Union,Macarthur Credit Union Ltd,"",Other banks,2019-03-31,2026-10-31,92,Reporting
+54,77087650217,Laboratories Credit Union,Laboratories Credit Union Limited,"",Other banks,2021-12-31,2026-10-31,59,Reporting
+55,95087650735,First Option Bank,First Option Bank Ltd,"",Other banks,2019-03-31,2026-10-31,92,Reporting
+56,59087651394,Dnister Ukrainian Credit Co-operative,Dnister Ukrainian Credit Co-operative Limited,"",Other banks,2021-12-31,2026-10-31,59,Reporting
+57,34087650477,Orange Credit Union,Orange Credit Union Limited,"",Other banks,2019-03-31,2026-10-31,92,Reporting
+58,50001621129,Rabobank Australia,Rabobank Australia Limited,"",Other banks,2019-03-31,2026-10-31,92,Reporting
+59,47088129613,UBS AG,UBS AG,"",Other banks,2019-03-31,2026-10-31,92,Reporting
+60,80087650673,South West Slopes Credit Union,South West Slopes Credit Union Ltd,"",Other banks,2021-12-31,2026-10-31,59,Reporting
+61,67087649885,Central West Credit Union,Central West Credit Union Limited,"",Other banks,2021-12-31,2026-10-31,59,Reporting
+62,36078577250,"Taiwan Business Bank,","Taiwan Business Bank, Ltd","",Other banks,2019-03-31,2026-10-31,92,Reporting
+63,27079372688,"Mega International Commercial Bank Co.,","Mega International Commercial Bank Co., Ltd.","",Other banks,2019-03-31,2026-10-31,92,Reporting
+64,96164085563,KEB HANA Bank,KEB HANA Bank,"",Other banks,2019-03-31,2026-10-31,92,Reporting
+65,11087650315,Unity Bank (closed),Unity Bank Limited,"",Other banks,2019-03-31,2025-02-28,72,Stopped reporting
+66,13064165162,Deutsche Bank Aktiengesellschaft,Deutsche Bank Aktiengesellschaft,"",Other banks,2019-03-31,2026-10-31,92,Reporting
+67,13621804813,86 400,86 400 Ltd,86400 Ltd,Other banks,2019-07-31,2021-11-30,29,Stopped reporting
+68,13627244848,Alex Bank,Alex Bank Pty Ltd,"",Other banks,2022-12-31,2026-10-31,47,Reporting
+69,14087650771,Illawarra Credit Union,Illawarra Credit Union Limited,"",Other banks,2019-03-31,2025-03-31,73,Stopped reporting
+70,14087822491,Australian Settlements,Australian Settlements Limited,"",Other banks,2019-03-31,2026-10-31,92,Reporting
+71,15126292608,First Commercial Bank,First Commercial Bank,"",Other banks,2019-03-31,2026-10-31,92,Reporting
+72,17061700712,Credit Suisse AG,Credit Suisse AG,"",Other banks,2019-03-31,2024-04-30,62,Stopped reporting
+73,17135448047,Union Bank of India,Union Bank of India,"",Other banks,2019-03-31,2026-10-31,92,Reporting
+74,21634823180,Revolut Payments Australia,Revolut Payments Australia Pty Ltd,"",Other banks,2026-07-31,2026-10-31,4,Reporting
+75,23000000117,BNP Paribas,BNP Paribas,"",Other banks,2019-03-31,2026-10-31,92,Reporting
+76,23087650806,Summerland Financial Services,Summerland Financial Services Limited,Summerland Bank,Other banks,2019-03-31,2026-07-31,89,Stopped reporting
+77,24125167553,China Construction Bank Corporation,China Construction Bank Corporation,"",Other banks,2019-03-31,2026-10-31,92,Reporting
+78,24628073085,Avenue Bank,Avenue Bank Ltd,"",Other banks,2024-02-29,2026-10-31,33,Reporting
+79,25044678441,Lutheran Laypeople's League of Australia,Lutheran Laypeople's League of Australia Limited,"",Other banks,2019-03-31,2025-01-31,71,Stopped reporting
+80,29002979955,Bank of China,Bank of China Limited,"",Other banks,2019-03-31,2026-10-31,92,Reporting
+81,30087652079,Australian Unity Bank,Australian Unity Bank Limited,"",Other banks,2019-03-31,2025-10-31,80,Stopped reporting
+82,30165085638,"Taishin International Bank Co.,","Taishin International Bank Co., Ltd","",Other banks,2019-03-31,2026-10-31,92,Reporting
+83,32080178196,ING Bank N.V.,ING Bank N.V.,"",Other banks,2019-03-31,2026-10-31,92,Reporting
+84,32087652024,Heritage Bank,Heritage Bank Limited,"",Other banks,2019-03-31,2023-02-28,48,Stopped reporting
+85,33608235847,Canadian Imperial Bank of Commerce,Canadian Imperial Bank of Commerce,"",Other banks,2019-03-31,2026-10-31,92,Reporting
+86,34072814058,"Citibank, N.A.","Citibank, N.A.","",Other banks,2019-03-31,2026-10-31,92,Reporting
+87,34133513827,The Bank of Nova Scotia,The Bank of Nova Scotia,"",Other banks,2019-03-31,2026-01-31,83,Stopped reporting
+88,35087650039,EECU,EECU Limited,"",Other banks,2019-03-31,2020-02-29,12,Stopped reporting
+89,35664630497,"Land Bank of Taiwan Co.,","Land Bank of Taiwan Co., Ltd.","",Other banks,2025-01-31,2026-10-31,22,Reporting
+90,35845772731,Standard Chartered Bank,Standard Chartered Bank,"",Other banks,2019-03-31,2026-10-31,92,Reporting
+91,38616463855,Wise Australia,Wise Australia Pty Ltd,"",Other banks,2020-11-30,2026-10-31,72,Reporting
+92,39087650057,Family First Credit Union,Family First Credit Union Limited,"",Other banks,2023-02-28,2026-02-28,37,Stopped reporting
+93,40087652060,Auswide Bank,Auswide Bank Ltd,"",Other banks,2019-03-31,2025-11-30,81,Stopped reporting
+94,43074112011,"JPMorgan Chase Bank, National Association","JPMorgan Chase Bank, National Association","",Other banks,2019-03-31,2026-10-31,92,Reporting
+95,43087650011,Endeavour Mutual Bank,Endeavour Mutual Bank Ltd,"",Other banks,2019-03-31,2019-09-30,7,Stopped reporting
+96,46156153829,Intesa Sanpaolo SPA,Intesa Sanpaolo SPA,"",Other banks,2020-12-31,2026-10-31,71,Reporting
+97,46601105373,DBS Bank,DBS Bank Ltd,"",Other banks,2019-03-31,2026-10-31,92,Reporting
+98,48125314249,Bank of Baroda,Bank of Baroda,"",Other banks,2019-03-31,2026-10-31,92,Reporting
+99,48848300367,Agricultural Bank of China,Agricultural Bank of China Limited,"",Other banks,2019-03-31,2026-10-31,92,Reporting
+100,49103575042,Tyro Payments,Tyro Payments Limited,"",Other banks,2019-03-31,2026-10-31,92,Reporting
+101,50087649750,Bananacoast Community Credit Union,Bananacoast Community Credit Union Ltd,"",Other banks,2019-03-31,2019-10-31,8,Stopped reporting
+102,51064874531,"Bank of America, National Association","Bank of America, National Association","",Other banks,2019-03-31,2026-10-31,92,Reporting
+103,53087650557,Qudos Mutual,Qudos Mutual Ltd,"",Other banks,2019-03-31,2025-06-30,76,Stopped reporting
+104,54138221637,"Hua Nan Commercial Bank,","Hua Nan Commercial Bank, Ltd.","",Other banks,2019-03-31,2026-10-31,92,Reporting
+105,56060785284,United Overseas Bank,United Overseas Bank Limited,"",Other banks,2019-03-31,2026-10-31,92,Reporting
+106,56070887679,Members Equity Bank,Members Equity Bank Limited,"",Other banks,2019-03-31,2022-01-31,35,Stopped reporting
+107,57086866506,Industrial and Commercial Bank of China,Industrial and Commercial Bank of China Limited,"",Other banks,2019-03-31,2026-10-31,92,Reporting
+108,60606234879,"E.SUN Commercial Bank,","E.SUN Commercial Bank, Ltd.","",Other banks,2019-03-31,2026-10-31,92,Reporting
+109,62126279918,The Northern Trust Company,The Northern Trust Company,"",Other banks,2019-03-31,2026-10-31,92,Reporting
+110,62627541011,IN1Bank,IN1Bank Ltd,"",Other banks,2023-05-31,2026-04-30,36,Stopped reporting
+111,64087650164,Holiday Coast Credit Union,Holiday Coast Credit Union Ltd,"",Other banks,2019-03-31,2019-06-30,4,Stopped reporting
+112,65117925970,The Hongkong and Shanghai Banking Corporation,The Hongkong and Shanghai Banking Corporation Limited,"",Other banks,2019-03-31,2026-10-31,92,Reporting
+113,67622375722,volt bank,volt bank limited,"",Other banks,2019-03-31,2022-07-31,41,Stopped reporting
+114,68087650182,Hunter United Employees' Credit Union,Hunter United Employees' Credit Union Limited,"",Other banks,2019-03-31,2020-04-30,14,Stopped reporting
+115,68643817690,"Taipei Fubon Commercial Bank Co.,","Taipei Fubon Commercial Bank Co., Ltd.","",Other banks,2026-07-31,2026-10-31,4,Reporting
+116,69322403457,"China Everbright Bank Co.,","China Everbright Bank Co., Ltd","",Other banks,2019-03-31,2026-10-31,92,Reporting
+117,70003917655,Cooperatieve Rabobank U.A.,Cooperatieve Rabobank U.A.,"",Other banks,2019-03-31,2026-10-31,92,Reporting
+118,70062819630,State Street Bank and Trust Company,State Street Bank and Trust Company,"",Other banks,2019-03-31,2026-10-31,92,Reporting
+119,70744009137,ABN AMRO Bank N.V.,ABN AMRO Bank N.V.,"",Other banks,2019-03-31,2022-05-31,39,Stopped reporting
+120,71092516286,Societe Generale,Societe Generale,"",Other banks,2019-05-31,2026-10-31,90,Reporting
+121,71608940718,Bank of Taiwan,Bank of Taiwan,"",Other banks,2019-03-31,2026-10-31,92,Reporting
+122,74083938416,Rural Bank,Rural Bank Limited,"",Other banks,2019-03-31,2019-04-30,2,Stopped reporting
+123,74137909963,"Bank of Communications Co.,","Bank of Communications Co., Ltd.","",Other banks,2019-03-31,2026-10-31,92,Reporting
+124,75103418882,"MUFG Bank,","MUFG Bank, Ltd.","",Other banks,2019-03-31,2026-10-31,92,Reporting
+125,80654071075,Credit Agricole Corporate and Investment Bank,Credit Agricole Corporate and Investment Bank,"",Other banks,2022-01-31,2026-10-31,58,Reporting
+126,83099031106,"Mizuho Bank,","Mizuho Bank, Ltd.","",Other banks,2019-03-31,2026-10-31,92,Reporting
+127,84084066419,The Bank of New York Mellon,The Bank of New York Mellon,"",Other banks,2019-03-31,2026-10-31,92,Reporting
+128,85649572449,Nonghyup Bank,Nonghyup Bank,"",Other banks,2022-08-31,2026-10-31,51,Reporting
+129,86076940880,Royal Bank of Canada,Royal Bank of Canada,"",Other banks,2019-03-31,2026-10-31,92,Reporting
+130,87149440291,BNP Paribas Securities Services,BNP Paribas Securities Services,"",Other banks,2019-03-31,2022-09-30,43,Stopped reporting
+131,88004325080,Citigroup,Citigroup Pty Limited,"",Other banks,2019-03-31,2022-05-31,39,Stopped reporting
+132,88087651956,Greater Bank,Greater Bank Limited,"",Other banks,2019-03-31,2023-02-28,48,Stopped reporting
+133,93087650726,Australian Mutual Bank,Australian Mutual Bank Ltd,"",Other banks,2019-03-31,2026-04-30,86,Stopped reporting
+134,93111195389,PayPal Australia,PayPal Australia Pty Limited,"",Other banks,2019-03-31,2026-10-31,92,Reporting
+135,93629184710,Investec Bank plc,Investec Bank plc,"",Other banks,2019-07-31,2021-05-31,23,Stopped reporting
+136,94073598035,Oversea-Chinese Banking Corporation,Oversea-Chinese Banking Corporation Limited,"",Other banks,2019-03-31,2026-10-31,92,Reporting
+137,94150148299,Woori Bank,Woori Bank,"",Other banks,2019-03-31,2026-10-31,92,Reporting
+138,95082610008,State Bank of India,State Bank of India,"",Other banks,2019-03-31,2026-10-31,92,Reporting
+139,95087822455,Cuscal,Cuscal Limited,"",Other banks,2019-03-31,2026-10-31,92,Reporting
+140,95607620440,"Shinhan Bank Co.,","Shinhan Bank Co., Ltd","",Other banks,2019-03-31,2026-10-31,92,Reporting
+141,95644502170,Barclays Bank PLC,Barclays Bank PLC,"",Other banks,2021-12-31,2026-10-31,59,Reporting
+142,96139482634,"Taiwan Cooperative Bank,","Taiwan Cooperative Bank, Ltd","",Other banks,2019-03-31,2026-10-31,92,Reporting
+143,96609857383,"China Merchants Bank Co.,","China Merchants Bank Co., Ltd","",Other banks,2019-03-31,2026-10-31,92,Reporting
+144,97087822464,Indue,Indue Ltd,"",Other banks,2019-03-31,2026-10-31,92,Reporting
+145,98114053459,Sumitomo Mitsui Banking Corporation,Sumitomo Mitsui Banking Corporation,"",Other banks,2019-03-31,2026-10-31,92,Reporting
+146,99618937054,Xinja Bank,Xinja Bank Limited,"",Other banks,2019-09-30,2020-12-31,16,Stopped reporting
