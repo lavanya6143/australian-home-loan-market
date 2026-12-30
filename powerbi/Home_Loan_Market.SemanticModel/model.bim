@@ -1,0 +1,1191 @@
+{
+ "compatibilityLevel": 1567,
+ "model": {
+  "culture": "en-AU",
+  "discourageImplicitMeasures": true,
+  "dataAccessOptions": {
+   "legacyRedirects": true,
+   "returnErrorValuesAsNull": true
+  },
+  "defaultPowerBIDataSourceVersion": "powerBI_V3",
+  "sourceQueryCulture": "en-AU",
+  "tables": [
+   {
+    "name": "fact_bank_month",
+    "description": "One row per bank per month. Amounts in $ millions.",
+    "columns": [
+     {
+      "name": "month_end",
+      "dataType": "dateTime",
+      "sourceColumn": "month_end",
+      "summarizeBy": "none",
+      "formatString": "dd mmm yyyy",
+      "isHidden": true
+     },
+     {
+      "name": "bank_key",
+      "dataType": "int64",
+      "sourceColumn": "bank_key",
+      "summarizeBy": "none",
+      "isHidden": true
+     },
+     {
+      "name": "owner_occupied",
+      "dataType": "double",
+      "sourceColumn": "owner_occupied",
+      "summarizeBy": "none",
+      "formatString": "#,0.0"
+     },
+     {
+      "name": "investor",
+      "dataType": "double",
+      "sourceColumn": "investor",
+      "summarizeBy": "none",
+      "formatString": "#,0.0"
+     },
+     {
+      "name": "credit_cards",
+      "dataType": "double",
+      "sourceColumn": "credit_cards",
+      "summarizeBy": "none",
+      "formatString": "#,0.0"
+     },
+     {
+      "name": "other_household",
+      "dataType": "double",
+      "sourceColumn": "other_household",
+      "summarizeBy": "none",
+      "formatString": "#,0.0"
+     },
+     {
+      "name": "business_loans",
+      "dataType": "double",
+      "sourceColumn": "business_loans",
+      "summarizeBy": "none",
+      "formatString": "#,0.0"
+     },
+     {
+      "name": "total_loans",
+      "dataType": "double",
+      "sourceColumn": "total_loans",
+      "summarizeBy": "none",
+      "formatString": "#,0.0"
+     },
+     {
+      "name": "household_deposits",
+      "dataType": "double",
+      "sourceColumn": "household_deposits",
+      "summarizeBy": "none",
+      "formatString": "#,0.0"
+     },
+     {
+      "name": "total_deposits",
+      "dataType": "double",
+      "sourceColumn": "total_deposits",
+      "summarizeBy": "none",
+      "formatString": "#,0.0"
+     },
+     {
+      "name": "total_assets",
+      "dataType": "double",
+      "sourceColumn": "total_assets",
+      "summarizeBy": "none",
+      "formatString": "#,0.0"
+     }
+    ],
+    "partitions": [
+     {
+      "name": "fact_bank_month",
+      "mode": "import",
+      "source": {
+       "type": "m",
+       "expression": [
+        "let",
+        "    Source = Csv.Document(File.Contents(DataFolder & \"fact_bank_month.csv\"), [Delimiter = \",\", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),",
+        "    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),",
+        "    Typed = Table.TransformColumnTypes(Headers, {{\"month_end\", type date}, {\"bank_key\", Int64.Type}, {\"owner_occupied\", type number}, {\"investor\", type number}, {\"credit_cards\", type number}, {\"other_household\", type number}, {\"business_loans\", type number}, {\"total_loans\", type number}, {\"household_deposits\", type number}, {\"total_deposits\", type number}, {\"total_assets\", type number}}, \"en-US\")",
+        "in",
+        "    Typed"
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "name": "fact_loan_sales",
+    "description": "Home loans sold to buyers outside the banks.",
+    "columns": [
+     {
+      "name": "month_end",
+      "dataType": "dateTime",
+      "sourceColumn": "month_end",
+      "summarizeBy": "none",
+      "formatString": "dd mmm yyyy",
+      "isHidden": true
+     },
+     {
+      "name": "bank_key",
+      "dataType": "int64",
+      "sourceColumn": "bank_key",
+      "summarizeBy": "none",
+      "isHidden": true
+     },
+     {
+      "name": "amount_sold",
+      "dataType": "double",
+      "sourceColumn": "amount_sold",
+      "summarizeBy": "none",
+      "formatString": "#,0.0"
+     }
+    ],
+    "partitions": [
+     {
+      "name": "fact_loan_sales",
+      "mode": "import",
+      "source": {
+       "type": "m",
+       "expression": [
+        "let",
+        "    Source = Csv.Document(File.Contents(DataFolder & \"fact_loan_sales.csv\"), [Delimiter = \",\", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),",
+        "    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),",
+        "    Typed = Table.TransformColumnTypes(Headers, {{\"month_end\", type date}, {\"bank_key\", Int64.Type}, {\"amount_sold\", type number}}, \"en-US\")",
+        "in",
+        "    Typed"
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "name": "dim_bank",
+    "description": "One row per bank, matched by ABN.",
+    "columns": [
+     {
+      "name": "bank_key",
+      "dataType": "int64",
+      "sourceColumn": "bank_key",
+      "summarizeBy": "none",
+      "isKey": true,
+      "isHidden": true
+     },
+     {
+      "name": "abn",
+      "dataType": "string",
+      "sourceColumn": "abn",
+      "summarizeBy": "none"
+     },
+     {
+      "name": "bank_name",
+      "dataType": "string",
+      "sourceColumn": "bank_name",
+      "summarizeBy": "none"
+     },
+     {
+      "name": "legal_name",
+      "dataType": "string",
+      "sourceColumn": "legal_name",
+      "summarizeBy": "none"
+     },
+     {
+      "name": "previous_names",
+      "dataType": "string",
+      "sourceColumn": "previous_names",
+      "summarizeBy": "none"
+     },
+     {
+      "name": "bank_group",
+      "dataType": "string",
+      "sourceColumn": "bank_group",
+      "summarizeBy": "none"
+     },
+     {
+      "name": "first_month",
+      "dataType": "dateTime",
+      "sourceColumn": "first_month",
+      "summarizeBy": "none",
+      "formatString": "dd mmm yyyy"
+     },
+     {
+      "name": "last_month",
+      "dataType": "dateTime",
+      "sourceColumn": "last_month",
+      "summarizeBy": "none",
+      "formatString": "dd mmm yyyy"
+     },
+     {
+      "name": "months_reported",
+      "dataType": "int64",
+      "sourceColumn": "months_reported",
+      "summarizeBy": "none"
+     },
+     {
+      "name": "status",
+      "dataType": "string",
+      "sourceColumn": "status",
+      "summarizeBy": "none"
+     }
+    ],
+    "partitions": [
+     {
+      "name": "dim_bank",
+      "mode": "import",
+      "source": {
+       "type": "m",
+       "expression": [
+        "let",
+        "    Source = Csv.Document(File.Contents(DataFolder & \"dim_bank.csv\"), [Delimiter = \",\", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),",
+        "    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),",
+        "    Typed = Table.TransformColumnTypes(Headers, {{\"bank_key\", Int64.Type}, {\"abn\", type text}, {\"bank_name\", type text}, {\"legal_name\", type text}, {\"previous_names\", type text}, {\"bank_group\", type text}, {\"first_month\", type date}, {\"last_month\", type date}, {\"months_reported\", Int64.Type}, {\"status\", type text}}, \"en-US\")",
+        "in",
+        "    Typed"
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "name": "dim_date",
+    "description": "Daily calendar with no gaps.",
+    "columns": [
+     {
+      "name": "date",
+      "dataType": "dateTime",
+      "sourceColumn": "date",
+      "summarizeBy": "none",
+      "formatString": "dd mmm yyyy",
+      "isKey": true
+     },
+     {
+      "name": "month_start",
+      "dataType": "dateTime",
+      "sourceColumn": "month_start",
+      "summarizeBy": "none",
+      "formatString": "mmm yyyy"
+     },
+     {
+      "name": "year",
+      "dataType": "int64",
+      "sourceColumn": "year",
+      "summarizeBy": "none"
+     },
+     {
+      "name": "month_number",
+      "dataType": "int64",
+      "sourceColumn": "month_number",
+      "summarizeBy": "none",
+      "isHidden": true
+     },
+     {
+      "name": "month_name",
+      "dataType": "string",
+      "sourceColumn": "month_name",
+      "summarizeBy": "none",
+      "sortByColumn": "month_number"
+     },
+     {
+      "name": "month_year",
+      "dataType": "string",
+      "sourceColumn": "month_year",
+      "summarizeBy": "none",
+      "sortByColumn": "month_index"
+     },
+     {
+      "name": "month_index",
+      "dataType": "int64",
+      "sourceColumn": "month_index",
+      "summarizeBy": "none",
+      "isHidden": true
+     },
+     {
+      "name": "quarter",
+      "dataType": "string",
+      "sourceColumn": "quarter",
+      "summarizeBy": "none"
+     },
+     {
+      "name": "financial_year",
+      "dataType": "string",
+      "sourceColumn": "financial_year",
+      "summarizeBy": "none"
+     }
+    ],
+    "partitions": [
+     {
+      "name": "dim_date",
+      "mode": "import",
+      "source": {
+       "type": "m",
+       "expression": [
+        "let",
+        "    Source = Csv.Document(File.Contents(DataFolder & \"dim_date.csv\"), [Delimiter = \",\", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),",
+        "    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),",
+        "    Typed = Table.TransformColumnTypes(Headers, {{\"date\", type date}, {\"month_start\", type date}, {\"year\", Int64.Type}, {\"month_number\", Int64.Type}, {\"month_name\", type text}, {\"month_year\", type text}, {\"month_index\", Int64.Type}, {\"quarter\", type text}, {\"financial_year\", type text}}, \"en-US\")",
+        "in",
+        "    Typed"
+       ]
+      }
+     }
+    ],
+    "dataCategory": "Time"
+   },
+   {
+    "name": "dq_checks",
+    "description": "",
+    "columns": [
+     {
+      "name": "check_id",
+      "dataType": "int64",
+      "sourceColumn": "check_id",
+      "summarizeBy": "none",
+      "isHidden": true
+     },
+     {
+      "name": "check_name",
+      "dataType": "string",
+      "sourceColumn": "check_name",
+      "summarizeBy": "none"
+     },
+     {
+      "name": "rows_tested",
+      "dataType": "int64",
+      "sourceColumn": "rows_tested",
+      "summarizeBy": "none",
+      "formatString": "#,0"
+     },
+     {
+      "name": "problems",
+      "dataType": "int64",
+      "sourceColumn": "problems",
+      "summarizeBy": "none",
+      "formatString": "#,0"
+     },
+     {
+      "name": "why_it_matters",
+      "dataType": "string",
+      "sourceColumn": "why_it_matters",
+      "summarizeBy": "none"
+     }
+    ],
+    "partitions": [
+     {
+      "name": "dq_checks",
+      "mode": "import",
+      "source": {
+       "type": "m",
+       "expression": [
+        "let",
+        "    Source = Csv.Document(File.Contents(DataFolder & \"dq_checks.csv\"), [Delimiter = \",\", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),",
+        "    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),",
+        "    Typed = Table.TransformColumnTypes(Headers, {{\"check_id\", Int64.Type}, {\"check_name\", type text}, {\"rows_tested\", Int64.Type}, {\"problems\", Int64.Type}, {\"why_it_matters\", type text}}, \"en-US\")",
+        "in",
+        "    Typed"
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "name": "big_jumps",
+    "description": "Months when a bank moved by more than $8 billion.",
+    "columns": [
+     {
+      "name": "month_end",
+      "dataType": "dateTime",
+      "sourceColumn": "month_end",
+      "summarizeBy": "none",
+      "formatString": "mmm yyyy"
+     },
+     {
+      "name": "bank",
+      "dataType": "string",
+      "sourceColumn": "bank",
+      "summarizeBy": "none"
+     },
+     {
+      "name": "change_in_month",
+      "dataType": "double",
+      "sourceColumn": "change_in_month",
+      "summarizeBy": "none",
+      "formatString": "+#,0,.0\"B\";-#,0,.0\"B\""
+     },
+     {
+      "name": "explanation",
+      "dataType": "string",
+      "sourceColumn": "explanation",
+      "summarizeBy": "none"
+     }
+    ],
+    "partitions": [
+     {
+      "name": "big_jumps",
+      "mode": "import",
+      "source": {
+       "type": "m",
+       "expression": [
+        "let",
+        "    Source = Csv.Document(File.Contents(DataFolder & \"big_jumps.csv\"), [Delimiter = \",\", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),",
+        "    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),",
+        "    Typed = Table.TransformColumnTypes(Headers, {{\"month_end\", type date}, {\"bank\", type text}, {\"change_in_month\", type number}, {\"explanation\", type text}}, \"en-US\")",
+        "in",
+        "    Typed"
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "name": "Choose metric",
+    "columns": [
+     {
+      "name": "Metric",
+      "dataType": "string",
+      "sourceColumn": "Metric",
+      "summarizeBy": "none",
+      "sortByColumn": "Order"
+     },
+     {
+      "name": "Order",
+      "dataType": "int64",
+      "sourceColumn": "Order",
+      "summarizeBy": "none",
+      "isHidden": true
+     }
+    ],
+    "partitions": [
+     {
+      "name": "Choose metric",
+      "mode": "import",
+      "source": {
+       "type": "m",
+       "expression": [
+        "let",
+        "    Source = #table(type table [#\"Metric\" = text, #\"Order\" = Int64.Type], {{\"Market share\", 1}, {\"Yearly growth\", 2}, {\"Share of growth\", 3}})",
+        "in",
+        "    Source"
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "name": "What if growth",
+    "columns": [
+     {
+      "name": "Growth next year",
+      "dataType": "double",
+      "sourceColumn": "Growth next year",
+      "summarizeBy": "none",
+      "formatString": "0%"
+     }
+    ],
+    "partitions": [
+     {
+      "name": "What if growth",
+      "mode": "import",
+      "source": {
+       "type": "m",
+       "expression": [
+        "let",
+        "    Source = #table(type table [#\"Growth next year\" = number], {{-0.1}, {-0.05}, {0.0}, {0.05}, {0.1}, {0.15}, {0.2}, {0.25}, {0.3}})",
+        "in",
+        "    Source"
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "name": "Time view",
+    "calculationGroup": {
+     "precedence": 1,
+     "calculationItems": [
+      {
+       "name": "This year",
+       "ordinal": 0,
+       "expression": "SELECTEDMEASURE()"
+      },
+      {
+       "name": "Year before",
+       "ordinal": 1,
+       "expression": [
+        "VAR ThisMonth = MAX(dim_date[month_index])",
+        "VAR OldValue =",
+        "    CALCULATE(",
+        "        SELECTEDMEASURE(),",
+        "        FILTER(ALL(dim_date), dim_date[month_index] = ThisMonth - 12)",
+        "    )",
+        "RETURN",
+        "    OldValue"
+       ]
+      },
+      {
+       "name": "Change",
+       "ordinal": 2,
+       "expression": [
+        "VAR ThisMonth = MAX(dim_date[month_index])",
+        "VAR OldValue =",
+        "    CALCULATE(",
+        "        SELECTEDMEASURE(),",
+        "        FILTER(ALL(dim_date), dim_date[month_index] = ThisMonth - 12)",
+        "    )",
+        "RETURN",
+        "    IF(NOT ISBLANK(OldValue), SELECTEDMEASURE() - OldValue)"
+       ]
+      },
+      {
+       "name": "Change %",
+       "ordinal": 3,
+       "expression": [
+        "VAR ThisMonth = MAX(dim_date[month_index])",
+        "VAR OldValue =",
+        "    CALCULATE(",
+        "        SELECTEDMEASURE(),",
+        "        FILTER(ALL(dim_date), dim_date[month_index] = ThisMonth - 12)",
+        "    )",
+        "RETURN",
+        "    IF(NOT ISBLANK(OldValue), DIVIDE(SELECTEDMEASURE() - OldValue, OldValue))"
+       ],
+       "formatStringDefinition": {
+        "expression": "\"+0.0%;-0.0%;0.0%\""
+       }
+      }
+     ]
+    },
+    "columns": [
+     {
+      "name": "View",
+      "dataType": "string",
+      "sourceColumn": "Name",
+      "sortByColumn": "Ordinal",
+      "summarizeBy": "none"
+     },
+     {
+      "name": "Ordinal",
+      "dataType": "int64",
+      "isHidden": true,
+      "sourceColumn": "Ordinal",
+      "summarizeBy": "none"
+     }
+    ],
+    "partitions": [
+     {
+      "name": "Time view",
+      "mode": "import",
+      "source": {
+       "type": "calculationGroup"
+      }
+     }
+    ]
+   },
+   {
+    "name": "_Measures",
+    "columns": [
+     {
+      "name": "x",
+      "dataType": "string",
+      "sourceColumn": "x",
+      "summarizeBy": "none",
+      "isHidden": true
+     }
+    ],
+    "partitions": [
+     {
+      "name": "_Measures",
+      "mode": "import",
+      "source": {
+       "type": "m",
+       "expression": [
+        "let",
+        "    Source = #table(type table [#\"x\" = text], {{\"x\"}})",
+        "in",
+        "    Source"
+       ]
+      }
+     }
+    ],
+    "measures": [
+     {
+      "name": "Home Loans",
+      "description": "Home loans at the end of the chosen period",
+      "expression": [
+       "VAR LastDay = MAX(dim_date[date])",
+       "RETURN",
+       "    CALCULATE(",
+       "        SUM(fact_bank_month[owner_occupied]) + SUM(fact_bank_month[investor]),",
+       "        dim_date[date] = LastDay",
+       "    )"
+      ],
+      "displayFolder": "1 Balances",
+      "formatString": "\\$#,0,.0\"B\""
+     },
+     {
+      "name": "Owner Occupied Loans",
+      "description": "Loans to people who live in the home",
+      "expression": [
+       "VAR LastDay = MAX(dim_date[date])",
+       "RETURN",
+       "    CALCULATE(",
+       "        SUM(fact_bank_month[owner_occupied]),",
+       "        dim_date[date] = LastDay",
+       "    )"
+      ],
+      "displayFolder": "1 Balances",
+      "formatString": "\\$#,0,.0\"B\""
+     },
+     {
+      "name": "Investor Loans",
+      "description": "Loans to people who rent the home out",
+      "expression": [
+       "VAR LastDay = MAX(dim_date[date])",
+       "RETURN",
+       "    CALCULATE(",
+       "        SUM(fact_bank_month[investor]),",
+       "        dim_date[date] = LastDay",
+       "    )"
+      ],
+      "displayFolder": "1 Balances",
+      "formatString": "\\$#,0,.0\"B\""
+     },
+     {
+      "name": "Total Loans",
+      "description": "All loans to Australian residents",
+      "expression": [
+       "VAR LastDay = MAX(dim_date[date])",
+       "RETURN",
+       "    CALCULATE(",
+       "        SUM(fact_bank_month[total_loans]),",
+       "        dim_date[date] = LastDay",
+       "    )"
+      ],
+      "displayFolder": "1 Balances",
+      "formatString": "\\$#,0,.0\"B\""
+     },
+     {
+      "name": "Total Deposits",
+      "description": "All deposits from Australian residents",
+      "expression": [
+       "VAR LastDay = MAX(dim_date[date])",
+       "RETURN",
+       "    CALCULATE(",
+       "        SUM(fact_bank_month[total_deposits]),",
+       "        dim_date[date] = LastDay",
+       "    )"
+      ],
+      "displayFolder": "1 Balances",
+      "formatString": "\\$#,0,.0\"B\""
+     },
+     {
+      "name": "Household Deposits",
+      "description": "Deposits from people, not businesses",
+      "expression": [
+       "VAR LastDay = MAX(dim_date[date])",
+       "RETURN",
+       "    CALCULATE(",
+       "        SUM(fact_bank_month[household_deposits]),",
+       "        dim_date[date] = LastDay",
+       "    )"
+      ],
+      "displayFolder": "1 Balances",
+      "formatString": "\\$#,0,.0\"B\""
+     },
+     {
+      "name": "Banks Reporting",
+      "description": "Banks that sent data in the last month chosen",
+      "expression": [
+       "VAR LastDay = MAX(dim_date[date])",
+       "RETURN",
+       "    CALCULATE(",
+       "        DISTINCTCOUNT(fact_bank_month[bank_key]),",
+       "        dim_date[date] = LastDay",
+       "    )"
+      ],
+      "displayFolder": "1 Balances",
+      "formatString": "#,0"
+     },
+     {
+      "name": "Home Loans Last Year",
+      "description": "Home loans 12 months earlier",
+      "expression": [
+       "VAR ThisMonth = MAX(dim_date[month_index])",
+       "RETURN",
+       "    CALCULATE(",
+       "        [Home Loans],",
+       "        FILTER(ALL(dim_date), dim_date[month_index] = ThisMonth - 12)",
+       "    )"
+      ],
+      "displayFolder": "2 Growth",
+      "formatString": "\\$#,0,.0\"B\""
+     },
+     {
+      "name": "Yearly Change",
+      "description": "Change in dollars over 12 months",
+      "expression": [
+       "VAR NowLoans = [Home Loans]",
+       "VAR OldLoans = [Home Loans Last Year]",
+       "RETURN",
+       "    IF(",
+       "        NOT ISBLANK(NowLoans) && NOT ISBLANK(OldLoans),",
+       "        NowLoans - OldLoans",
+       "    )"
+      ],
+      "displayFolder": "2 Growth",
+      "formatString": "+\\$#,0,.0\"B\";-\\$#,0,.0\"B\";\\$0\"B\""
+     },
+     {
+      "name": "Yearly Growth %",
+      "description": "Change in percent over 12 months",
+      "expression": [
+       "DIVIDE([Yearly Change], [Home Loans Last Year])"
+      ],
+      "displayFolder": "2 Growth",
+      "formatString": "0.0%"
+     },
+     {
+      "name": "Loans Sold in 12 Months",
+      "description": "Home loans sold to buyers outside the banks",
+      "expression": [
+       "VAR ThisMonth = MAX(dim_date[month_index])",
+       "RETURN",
+       "    CALCULATE(",
+       "        SUM(fact_loan_sales[amount_sold]),",
+       "        FILTER(",
+       "            ALL(dim_date),",
+       "            dim_date[month_index] > ThisMonth - 12",
+       "                && dim_date[month_index] <= ThisMonth",
+       "        )",
+       "    )"
+      ],
+      "displayFolder": "2 Growth",
+      "formatString": "\\$#,0,.0\"B\""
+     },
+     {
+      "name": "Yearly Change Without Sales",
+      "description": "Yearly change with sold loans added back, so it is fair",
+      "expression": [
+       "IF(NOT ISBLANK([Yearly Change]), [Yearly Change] + [Loans Sold in 12 Months])"
+      ],
+      "displayFolder": "2 Growth",
+      "formatString": "\\$#,0,.0\"B\""
+     },
+     {
+      "name": "Yearly Growth Without Sales %",
+      "description": "Fair yearly growth: shows what customers did, not one big sale",
+      "expression": [
+       "DIVIDE([Yearly Change Without Sales], [Home Loans Last Year])"
+      ],
+      "displayFolder": "2 Growth",
+      "formatString": "0.0%"
+     },
+     {
+      "name": "Growth Index",
+      "description": "March 2019 = 100",
+      "expression": [
+       "VAR FirstMonth = MINX(ALL(dim_date), dim_date[month_index])",
+       "VAR StartLoans =",
+       "    CALCULATE(",
+       "        [Home Loans],",
+       "        FILTER(ALL(dim_date), dim_date[month_index] = FirstMonth)",
+       "    )",
+       "RETURN",
+       "    IF(StartLoans > 0, DIVIDE([Home Loans], StartLoans) * 100)"
+      ],
+      "displayFolder": "2 Growth",
+      "formatString": "0.0"
+     },
+     {
+      "name": "Market Growth Index",
+      "description": "The same index for the whole market",
+      "expression": [
+       "CALCULATE([Growth Index], REMOVEFILTERS(dim_bank))"
+      ],
+      "displayFolder": "2 Growth",
+      "formatString": "0.0"
+     },
+     {
+      "name": "Average Yearly Growth Since 2019",
+      "description": "CAGR: the steady yearly growth since March 2019",
+      "expression": [
+       "VAR FirstMonth = MINX(ALL(dim_date), dim_date[month_index])",
+       "VAR Years = DIVIDE(MAX(dim_date[month_index]) - FirstMonth, 12)",
+       "VAR IndexNow = [Growth Index]",
+       "RETURN",
+       "    IF(",
+       "        Years > 0 && IndexNow > 0,",
+       "        POWER(DIVIDE(IndexNow, 100), DIVIDE(1, Years)) - 1",
+       "    )"
+      ],
+      "displayFolder": "2 Growth",
+      "formatString": "0.0%"
+     },
+     {
+      "name": "Market Home Loans",
+      "description": "Home loans of every bank together",
+      "expression": [
+       "CALCULATE([Home Loans], REMOVEFILTERS(dim_bank))"
+      ],
+      "displayFolder": "3 Market share",
+      "formatString": "\\$#,0,.0\"B\""
+     },
+     {
+      "name": "Market Share %",
+      "description": "Part of all bank home loans",
+      "expression": [
+       "DIVIDE([Home Loans], [Market Home Loans])"
+      ],
+      "displayFolder": "3 Market share",
+      "formatString": "0.0%"
+     },
+     {
+      "name": "Market Share Last Year",
+      "description": "Share 12 months earlier",
+      "expression": [
+       "VAR ThisMonth = MAX(dim_date[month_index])",
+       "RETURN",
+       "    CALCULATE(",
+       "        [Market Share %],",
+       "        FILTER(ALL(dim_date), dim_date[month_index] = ThisMonth - 12)",
+       "    )"
+      ],
+      "displayFolder": "3 Market share",
+      "formatString": "0.0%"
+     },
+     {
+      "name": "Share Change (points)",
+      "description": "Percentage points won or lost in 12 months",
+      "expression": [
+       "VAR NowShare = [Market Share %]",
+       "VAR OldShare = [Market Share Last Year]",
+       "RETURN",
+       "    IF(",
+       "        NOT ISBLANK(NowShare) && NOT ISBLANK(OldShare),",
+       "        (NowShare - OldShare) * 100",
+       "    )"
+      ],
+      "displayFolder": "3 Market share",
+      "formatString": "+0.00;-0.00;0.00"
+     },
+     {
+      "name": "Big 4 Share %",
+      "description": "Commonwealth Bank, Westpac, NAB and ANZ together",
+      "expression": [
+       "CALCULATE(",
+       "    [Market Share %],",
+       "    REMOVEFILTERS(dim_bank),",
+       "    dim_bank[bank_group] = \"Big 4\"",
+       ")"
+      ],
+      "displayFolder": "3 Market share",
+      "formatString": "0.0%"
+     },
+     {
+      "name": "Market Concentration (HHI)",
+      "description": "Higher means fewer banks hold more of the market",
+      "expression": [
+       "SUMX(",
+       "    ALL(dim_bank[bank_key]),",
+       "    VAR BankShare = CALCULATE([Market Share %], REMOVEFILTERS(dim_bank[bank_name], dim_bank[bank_group]))",
+       "    RETURN BankShare * BankShare",
+       ") * 10000"
+      ],
+      "displayFolder": "3 Market share",
+      "formatString": "#,0"
+     },
+     {
+      "name": "Bank Rank",
+      "description": "1 is the biggest home lender",
+      "expression": [
+       "IF(",
+       "    HASONEVALUE(dim_bank[bank_name]) && [Home Loans] > 0,",
+       "    RANKX(ALL(dim_bank), [Home Loans], , DESC, SKIP)",
+       ")"
+      ],
+      "displayFolder": "4 Ranking",
+      "formatString": "#,0"
+     },
+     {
+      "name": "Bank Rank Last Year",
+      "description": "Rank 12 months earlier",
+      "expression": [
+       "VAR ThisMonth = MAX(dim_date[month_index])",
+       "RETURN",
+       "    CALCULATE(",
+       "        [Bank Rank],",
+       "        FILTER(ALL(dim_date), dim_date[month_index] = ThisMonth - 12)",
+       "    )"
+      ],
+      "displayFolder": "4 Ranking",
+      "formatString": "#,0"
+     },
+     {
+      "name": "Places Gained",
+      "description": "Places moved up or down in 12 months",
+      "expression": [
+       "VAR NowRank = [Bank Rank]",
+       "VAR OldRank = [Bank Rank Last Year]",
+       "RETURN",
+       "    IF(NOT ISBLANK(NowRank) && NOT ISBLANK(OldRank), OldRank - NowRank)"
+      ],
+      "displayFolder": "4 Ranking",
+      "formatString": "+0;-0;0"
+     },
+     {
+      "name": "Running Share %",
+      "description": "Share of this bank plus every bigger bank",
+      "expression": [
+       "IF(",
+       "    NOT ISBLANK([Home Loans]),",
+       "    CALCULATE(",
+       "        [Market Share %],",
+       "        WINDOW(",
+       "            1, ABS,",
+       "            0, REL,",
+       "            ALLSELECTED(dim_bank[bank_name]),",
+       "            ORDERBY([Home Loans], DESC)",
+       "        )",
+       "    )",
+       ")"
+      ],
+      "displayFolder": "4 Ranking",
+      "formatString": "0.0%"
+     },
+     {
+      "name": "Gap to Bank Above",
+      "description": "How far behind the next bigger bank",
+      "expression": [
+       "VAR Above =",
+       "    CALCULATE(",
+       "        [Home Loans],",
+       "        OFFSET(",
+       "            -1,",
+       "            ALLSELECTED(dim_bank[bank_name]),",
+       "            ORDERBY([Home Loans], DESC)",
+       "        )",
+       "    )",
+       "RETURN",
+       "    IF(NOT ISBLANK([Home Loans]) && NOT ISBLANK(Above), Above - [Home Loans])"
+      ],
+      "displayFolder": "4 Ranking",
+      "formatString": "\\$#,0,.0\"B\""
+     },
+     {
+      "name": "Share of Market Growth %",
+      "description": "Part of all market growth that this bank won, with sold loans added back",
+      "expression": [
+       "DIVIDE(",
+       "    [Yearly Change Without Sales],",
+       "    CALCULATE([Yearly Change Without Sales], REMOVEFILTERS(dim_bank))",
+       ")"
+      ],
+      "displayFolder": "4 Ranking",
+      "formatString": "0.0%"
+     },
+     {
+      "name": "Loan to Deposit Ratio",
+      "description": "Over 100% means more loans than deposits",
+      "expression": [
+       "DIVIDE([Total Loans], [Total Deposits])"
+      ],
+      "displayFolder": "5 Funding and borrowers",
+      "formatString": "0%"
+     },
+     {
+      "name": "Investor Share %",
+      "description": "Part of home loans that went to investors",
+      "expression": [
+       "DIVIDE([Investor Loans], [Home Loans])"
+      ],
+      "displayFolder": "5 Funding and borrowers",
+      "formatString": "0.0%"
+     },
+     {
+      "name": "Investor Share Change (points)",
+      "description": "Percentage points in 12 months",
+      "expression": [
+       "VAR ThisMonth = MAX(dim_date[month_index])",
+       "VAR OldShare =",
+       "    CALCULATE(",
+       "        [Investor Share %],",
+       "        FILTER(ALL(dim_date), dim_date[month_index] = ThisMonth - 12)",
+       "    )",
+       "RETURN",
+       "    IF(NOT ISBLANK(OldShare), ([Investor Share %] - OldShare) * 100)"
+      ],
+      "displayFolder": "5 Funding and borrowers",
+      "formatString": "+0.00;-0.00;0.00"
+     },
+     {
+      "name": "Chosen Metric",
+      "description": "Changes with the metric buttons",
+      "expression": [
+       "SWITCH(",
+       "    SELECTEDVALUE('Choose metric'[Metric], \"Market share\"),",
+       "    \"Market share\", [Market Share %],",
+       "    \"Yearly growth\", [Yearly Growth Without Sales %],",
+       "    \"Share of growth\", [Share of Market Growth %]",
+       ")"
+      ],
+      "displayFolder": "6 Interactive",
+      "formatString": "0.0%"
+     },
+     {
+      "name": "Share in 12 Months (What if)",
+      "description": "If this bank grows at the chosen rate and the others grow like the market",
+      "expression": [
+       "VAR BankGrowth = SELECTEDVALUE('What if growth'[Growth next year], [Yearly Growth %])",
+       "VAR MarketGrowth = CALCULATE([Yearly Growth %], REMOVEFILTERS(dim_bank))",
+       "VAR BankNext = [Home Loans] * (1 + BankGrowth)",
+       "VAR OthersNext = ([Market Home Loans] - [Home Loans]) * (1 + MarketGrowth)",
+       "RETURN",
+       "    DIVIDE(BankNext, BankNext + OthersNext)"
+      ],
+      "displayFolder": "6 Interactive",
+      "formatString": "0.0%"
+     },
+     {
+      "name": "Change Colour",
+      "description": "Green for gained, red for lost",
+      "expression": [
+       "IF([Share Change (points)] >= 0, \"#0E9F8E\", \"#EF5B6B\")"
+      ],
+      "displayFolder": "7 Text and colour"
+     },
+     {
+      "name": "Home Loans Label",
+      "description": "Home loans in trillions",
+      "expression": [
+       "\"$\" & FORMAT([Home Loans] / 1000000, \"0.00\") & \"T\""
+      ],
+      "displayFolder": "7 Text and colour"
+     },
+     {
+      "name": "Insight Overview",
+      "description": "Sentence at the top of page 1",
+      "expression": [
+       "\"Banks hold $\" & FORMAT([Market Home Loans] / 1000000, \"0.00\") & \" trillion in home loans, \" & IF(CALCULATE([Yearly Growth %], REMOVEFILTERS(dim_bank)) >= 0, \"up \", \"down \") & FORMAT(ABS(CALCULATE([Yearly Growth %], REMOVEFILTERS(dim_bank))), \"0.0%\") & \" in a year. The Big 4 hold \" & FORMAT([Big 4 Share %], \"0.0%\") & \".\""
+      ],
+      "displayFolder": "7 Text and colour"
+     },
+     {
+      "name": "Insight Winners",
+      "description": "Sentence at the top of page 2",
+      "expression": [
+       "VAR LastDay = MAX(dim_date[date])",
+       "VAR BigEvents =",
+       "    CALCULATETABLE(",
+       "        VALUES(big_jumps[bank]),",
+       "        big_jumps[month_end] > EDATE(LastDay, -12),",
+       "        big_jumps[month_end] <= LastDay",
+       "    )",
+       "VAR NormalBanks = EXCEPT(ALL(dim_bank[bank_name]), BigEvents)",
+       "VAR Winner = TOPN(1, NormalBanks, CALCULATE([Share Change (points)], REMOVEFILTERS(dim_bank[bank_group])), DESC)",
+       "VAR WinnerName = MAXX(Winner, dim_bank[bank_name])",
+       "VAR Points = CALCULATE([Share Change (points)], REMOVEFILTERS(dim_bank), dim_bank[bank_name] = WinnerName)",
+       "VAR Part = CALCULATE([Share of Market Growth %], REMOVEFILTERS(dim_bank), dim_bank[bank_name] = WinnerName)",
+       "RETURN",
+       "    IF(",
+       "        ISBLANK(Points),",
+       "        \"Choose 2020 or later to compare with the year before.\",",
+       "        WinnerName & \" won the most share, leaving out mergers: \" & FORMAT(Points, \"+0.00\") & \" points in a year. It took \" & FORMAT(Part, \"0%\") & \" of all market growth.\"",
+       "    )"
+      ],
+      "displayFolder": "7 Text and colour"
+     },
+     {
+      "name": "Insight Bank",
+      "description": "Sentence at the top of page 3",
+      "expression": [
+       "VAR BankName = SELECTEDVALUE(dim_bank[bank_name], \"All banks\")",
+       "RETURN",
+       "    IF(",
+       "        ISBLANK([Yearly Growth %]),",
+       "        BankName & \" has no figures to compare for this period.\",",
+       "        BankName & IF([Yearly Growth %] >= 0, \" grew \", \" shrank \") & FORMAT(ABS([Yearly Growth %]), \"0.0%\") & \" in a year. The whole market\" & IF(CALCULATE([Yearly Growth %], REMOVEFILTERS(dim_bank)) >= 0, \" grew \", \" shrank \") & FORMAT(ABS(CALCULATE([Yearly Growth %], REMOVEFILTERS(dim_bank))), \"0.0%\") & \".\"",
+       "    )"
+      ],
+      "displayFolder": "7 Text and colour"
+     },
+     {
+      "name": "Insight Funding",
+      "description": "Sentence at the top of page 4",
+      "expression": [
+       "\"For every $100 of deposits, banks have lent $\" & FORMAT([Loan to Deposit Ratio] * 100, \"0\") & \".\""
+      ],
+      "displayFolder": "7 Text and colour"
+     },
+     {
+      "name": "Insight Borrowers",
+      "description": "Sentence at the top of page 5",
+      "expression": [
+       "\"Investors hold \" & FORMAT([Investor Share %], \"0.0%\") & \" of home loans.\" & IF(ISBLANK([Investor Share Change (points)]), \"\", \" That is \" & FORMAT([Investor Share Change (points)], \"+0.00;-0.00\") & \" points in a year.\")"
+      ],
+      "displayFolder": "7 Text and colour"
+     },
+     {
+      "name": "Problems Found",
+      "description": "Total problems in all checks",
+      "expression": [
+       "SUM(dq_checks[problems])"
+      ],
+      "displayFolder": "8 Data checks",
+      "formatString": "#,0"
+     },
+     {
+      "name": "Insight Quality",
+      "description": "Sentence at the top of page 6",
+      "expression": [
+       "IF(",
+       "    [Problems Found] = 0,",
+       "    \"All \" & COUNTROWS(dq_checks) & \" checks passed with no problems.\",",
+       "    FORMAT([Problems Found], \"#,0\") & \" problems found. Look at the table below.\"",
+       ")"
+      ],
+      "displayFolder": "8 Data checks"
+     }
+    ]
+   }
+  ],
+  "relationships": [
+   {
+    "name": "rel_date",
+    "fromTable": "fact_bank_month",
+    "fromColumn": "month_end",
+    "toTable": "dim_date",
+    "toColumn": "date"
+   },
+   {
+    "name": "rel_bank",
+    "fromTable": "fact_bank_month",
+    "fromColumn": "bank_key",
+    "toTable": "dim_bank",
+    "toColumn": "bank_key"
+   },
+   {
+    "name": "rel_sale_date",
+    "fromTable": "fact_loan_sales",
+    "fromColumn": "month_end",
+    "toTable": "dim_date",
+    "toColumn": "date"
+   },
+   {
+    "name": "rel_sale_bank",
+    "fromTable": "fact_loan_sales",
+    "fromColumn": "bank_key",
+    "toTable": "dim_bank",
+    "toColumn": "bank_key"
+   }
+  ],
+  "expressions": [
+   {
+    "name": "DataFolder",
+    "kind": "m",
+    "expression": "\"C:\\Users\\lavan\\Downloads\\Home_Loan_Market\\data\\\" meta [IsParameterQuery = true, Type = \"Text\", IsParameterQueryRequired = true]"
+   }
+  ],
+  "annotations": [
+   {
+    "name": "__PBI_TimeIntelligenceEnabled",
+    "value": "0"
+   }
+  ]
+ }
+}
