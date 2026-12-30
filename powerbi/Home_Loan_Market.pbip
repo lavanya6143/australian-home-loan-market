@@ -1,0 +1,13 @@
+{
+ "version": "1.0",
+ "artifacts": [
+  {
+   "report": {
+    "path": "Home_Loan_Market.Report"
+   }
+  }
+ ],
+ "settings": {
+  "enableAutoRecovery": true
+ }
+}
