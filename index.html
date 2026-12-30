@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Australian Home Loan Market | Who is winning?</title>
+<meta name="description" content="Which banks are winning Australia's $2.52 trillion home loan market? An interactive report from official APRA data, built with SQL and Power BI by Lavanya Malavagoppa Gangadhara.">
+<meta property="og:title" content="Australian Home Loan Market: who is winning?">
+<meta property="og:description" content="Interactive report from official APRA bank data, built with SQL and Power BI.">
+<meta property="og:image" content="https://lavanya6143.github.io/australian-home-loan-market/images/2_who_is_winning.jpg">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%232f6bff'/%3E%3Cpath d='M8 15l8-7 8 7v9H8z' fill='%23fff'/%3E%3C/svg%3E">
+<style>
+:root{color-scheme:light;--bg:#f3f6fc;--card:#fff;--ink:#14213d;--sub:#55617f;--line:#dbe3f0;--grid:#e8edf6;--blue:#2f6bff;--link:#1d55e0;--up:#0e8f80;--down:#e04a5b;--mute:#8d99b5;--wash:#e3ecff}
+@media(prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#0e1526;--card:#17213a;--ink:#edf1fb;--sub:#a9b5d0;--line:#2a3758;--grid:#22304f;--blue:#5a88ff;--link:#8fb0ff;--up:#1fa08f;--down:#e8606f;--mute:#7f8db0;--wash:#1d2d55}}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 "Segoe UI",-apple-system,BlinkMacSystemFont,Roboto,Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:var(--link)}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+.top{background:#14213d;color:#fff}
+.bar{display:flex;flex-wrap:wrap;gap:6px 22px;align-items:center;padding:16px 0;font-size:15px}
+.bar b{margin-right:auto}.bar a{color:#c9d6f5;text-decoration:none;padding:4px 0}.bar a:hover{text-decoration:underline}
+.hero{padding:52px 0 60px}
+h1{font-size:clamp(32px,5.4vw,56px);line-height:1.08;letter-spacing:-.02em;font-weight:650;max-width:19ch;text-wrap:balance}
+.hero p{color:#c9d6f5;font-size:18px;max-width:60ch;margin-top:18px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:28px;margin-top:40px}
+.stats strong{display:block;font-size:clamp(28px,3.6vw,38px);font-weight:600;line-height:1.1;letter-spacing:-.01em}
+.stats span{color:#c9d6f5;font-size:15px}
+section{padding:56px 0 8px}
+h2{font-size:clamp(24px,3.2vw,34px);line-height:1.18;letter-spacing:-.015em;font-weight:650;text-wrap:balance}
+h3{font-size:16px;font-weight:600}
+.lead{color:var(--sub);max-width:66ch;margin-top:8px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px;margin-top:20px;min-width:0}
+.ctl{display:flex;flex-wrap:wrap;gap:14px 20px;align-items:end}
+.ctl>div{min-width:0;max-width:100%}.ctl label,.lab{display:block;font-size:14px;color:var(--sub);margin-bottom:5px}
+select{font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--mute);border-radius:8px;padding:9px 12px;min-height:44px;max-width:100%}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.seg button{font:inherit;font-size:15px;color:var(--ink);background:none;border:1px solid var(--mute);border-radius:8px;padding:8px 13px;min-height:44px;cursor:pointer}
+.seg button[aria-pressed=true]{background:#2459e6;border-color:#2459e6;color:#fff}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.say{background:var(--wash);border-radius:8px;padding:12px 16px;margin:18px 0;font-size:17px}
+svg{display:block;width:100%;overflow:visible;font-family:inherit}
+svg text{fill:var(--sub);font-size:13px}svg .val{fill:var(--ink);font-size:14px}svg .nm{fill:var(--ink);font-size:14px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:20px}.two .card{margin-top:0}.two{margin-top:20px}
+.prof{display:grid;grid-template-columns:2fr 1fr;gap:20px;align-items:start}.prof .card{margin-top:0}
+.facts{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin:20px 0}
+.facts strong{display:block;font-size:26px;font-weight:600;line-height:1.2}.facts span{color:var(--sub);font-size:14px}
+.key{display:flex;flex-wrap:wrap;gap:4px 18px;font-size:14px;color:var(--sub);margin:4px 0 10px}.key i{display:inline-block;width:16px;height:3px;border-radius:2px;margin-right:7px;vertical-align:middle}
+input[type=range]{width:100%;accent-color:var(--blue);height:32px}
+.big{font-size:44px;font-weight:600;line-height:1.1;margin-top:8px}
+table{border-collapse:collapse;width:100%;font-size:15px;font-variant-numeric:tabular-nums}
+th,td{text-align:right;padding:9px 10px;border-bottom:1px solid var(--line);white-space:nowrap}
+th:first-child,td:first-child,.l{text-align:left}th{font-weight:600;color:var(--sub);font-size:14px}
+.scroll{overflow-x:auto}td.wr{white-space:normal;min-width:220px;text-align:left}
+details{margin-top:16px}summary{cursor:pointer;color:var(--link);padding:8px 0;min-height:40px}
+pre{overflow-x:auto;background:#14213d;color:#e6ecfb;border-radius:10px;padding:16px;font:14px/1.55 Consolas,Menlo,monospace;margin-top:12px}
+.shots{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:20px}
+.shots img{width:100%;height:auto;border:1px solid var(--line);border-radius:8px;display:block}.shots a{color:var(--ink);text-decoration:none;font-size:15px}.shots span{display:block;margin-top:6px}
+.btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:20px}.btns a{background:#2459e6;color:#fff;text-decoration:none;border-radius:8px;padding:11px 18px}.btns a+a{background:none;color:var(--link);border:1px solid var(--mute)}
+footer{margin-top:60px;border-top:1px solid var(--line);padding:26px 0 44px;color:var(--sub);font-size:14px}
+#tip{position:fixed;pointer-events:none;background:#14213d;color:#fff;border:1px solid #3a4b77;border-radius:8px;padding:8px 11px;font-size:14px;line-height:1.4;opacity:0;z-index:9;max-width:240px}
+@media(max-width:760px){.stats,.facts{grid-template-columns:1fr 1fr;gap:22px 16px}.two,.prof,.shots{grid-template-columns:minmax(0,1fr)}.hero{padding:32px 0 44px}section{padding-top:44px}.bar b{flex-basis:100%}.card{padding:16px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+<nav class="bar"><b>Home Loan Market</b><a href="#winning">Who is winning</a><a href="#bank">Pick a bank</a><a href="#market">The market</a><a href="#built">How I built it</a></nav>
+<div class="hero">
+<h1>Macquarie has 7.7% of Australia's bank home loans, but took 25% of the growth</h1>
+<p>I turned 7 years of official bank data into a report that shows who is winning, who is losing, and one number that looks worse than it is.</p>
+<div class="stats">
+<div><strong>$2.52T</strong><span>home loans held by banks</span></div>
+<div><strong>5.3%</strong><span>growth in a year</span></div>
+<div><strong>73.1%</strong><span>held by the Big 4 (78.9% in 2019)</span></div>
+<div><strong>32.5%</strong><span>of home loans are to investors</span></div>
+</div></div></div></header>
+
+<main class="wrap">
+<section id="winning">
+<h2>Which banks are winning?</h2>
+<p class="lead">Choose a year and what to compare. The chart shows the 10 biggest home lenders in that year.</p>
+<div class="card">
+<div class="ctl"><div><label for="yr">12 months to</label><select id="yr"></select></div>
+<div><span class="lab" id="ml">Compare</span><div class="seg" id="met" role="group" aria-labelledby="ml"></div></div></div>
+<p class="say" id="win" aria-live="polite"></p>
+<div id="bars"></div>
+<details><summary>Show the numbers as a table</summary><div class="scroll" id="tbl"></div></details>
+</div>
+</section>
+
+<section id="bank">
+<h2>Pick a bank and compare it with the market</h2>
+<div class="card">
+<div class="ctl"><div><label for="bk">Bank</label><select id="bk"></select></div></div>
+<p class="say" id="bsay" aria-live="polite"></p>
+<div class="facts" id="facts"></div>
+<div class="prof">
+<div><h3 id="gt"></h3><div class="key"><span><i style="background:var(--blue)"></i><span id="kn"></span></span><span><i style="background:var(--mute)"></i>All banks</span></div><div id="growth"></div></div>
+<div><h3>What if it grows by this much next year?</h3>
+<label class="lab" for="wi" style="margin-top:12px">Growth: <b id="wv"></b></label><input id="wi" type="range" min="-10" max="30" step="1">
+<div class="big" id="ws"></div><p class="lead" id="wn" style="font-size:15px"></p></div>
+</div></div>
+</section>
+
+<section id="market">
+<h2>What is changing in the whole market</h2>
+<div class="two">
+<div class="card"><h3>Home loans held by banks</h3><p class="lead" style="font-size:15px">Up 47% since March 2019.</p><div id="m1"></div></div>
+<div class="card"><h3>Big 4 share of home loans</h3><p class="lead" style="font-size:15px">Commonwealth Bank, Westpac, NAB and ANZ. Scale does not start at zero.</p><div id="m2"></div></div>
+<div class="card"><h3>Investor share of home loans</h3><p class="lead" style="font-size:15px">Down since 2019, up a little in the last year. The sharp drop in March 2021 is mostly Westpac: about $20 billion of its loans seem to have moved from investor to owner occupied in one month. Scale does not start at zero.</p><div id="m3"></div></div>
+<div class="card"><h3>Loans for every $100 of deposits</h3><p class="lead" style="font-size:15px">A fall means banks fund more of their lending with deposits. Scale does not start at zero.</p><div id="m4"></div></div>
+</div>
+</section>
+
+<section id="westpac">
+<h2>The number that looks worse than it is</h2>
+<p class="lead">In the data, Westpac grew only 2.6% in a year. But in August 2026 it sold its RAMS home loans, worth about $15.4 billion, to a group outside the banks. Those customers did not choose to leave.</p>
+<div class="card"><div id="wbc"></div></div>
+<p class="lead" style="margin-top:16px">So the report shows both numbers, and the "who won the most share" sentence leaves out banks with a merger or a big loan sale. These are the months when one bank moved by more than $8 billion:</p>
+<div class="card scroll"><table id="jt"></table></div>
+</section>
+
+<section id="built">
+<h2>How I built it</h2>
+<p class="lead">APRA Excel file, cleaned and checked in SQL, then a star schema, 42 DAX measures and six report pages in Power BI. The headline KPIs are worked out in both SQL and DAX, and I compared them.</p>
+<div class="two">
+<div class="card"><h3>SQL: share change over 12 months</h3><pre>SELECT c.month_end, d.bank_name,
+  c.market_share - p.market_share AS share_change
+FROM s c
+JOIN dim_bank d USING (bank_key)
+LEFT JOIN s p
+  ON p.bank_key = c.bank_key
+ AND LAST_DAY(p.month_end) =
+     LAST_DAY(c.month_end - INTERVAL 12 MONTH);</pre></div>
+<div class="card"><h3>DAX: running share, biggest bank first</h3><pre>Running Share % =
+IF(
+    NOT ISBLANK([Home Loans]),
+    CALCULATE(
+        [Market Share %],
+        WINDOW(
+            1, ABS, 0, REL,
+            ALLSELECTED(dim_bank[bank_name]),
+            ORDERBY([Home Loans], DESC)
+        )
+    )
+)</pre></div></div>
+<p class="lead" style="margin-top:20px">Six checks ran on 11,476 rows before the data went into Power BI, with no problems found. These are the pages of the Power BI report:</p>
+<div class="shots">
+<a href="images/1_market_overview.jpg"><img loading="lazy" width="1456" height="819" src="images/1_market_overview.jpg" alt="Power BI page: market overview"><span>Market overview</span></a>
+<a href="images/2_who_is_winning.jpg"><img loading="lazy" width="1456" height="819" src="images/2_who_is_winning.jpg" alt="Power BI page: who is winning"><span>Who is winning</span></a>
+<a href="images/3_bank_profile.jpg"><img loading="lazy" width="1456" height="819" src="images/3_bank_profile.jpg" alt="Power BI page: bank profile"><span>Bank profile</span></a>
+<a href="images/4_loans_and_deposits.jpg"><img loading="lazy" width="1456" height="819" src="images/4_loans_and_deposits.jpg" alt="Power BI page: loans and deposits"><span>Loans and deposits</span></a>
+<a href="images/5_who_borrows.jpg"><img loading="lazy" width="1456" height="819" src="images/5_who_borrows.jpg" alt="Power BI page: who borrows"><span>Who borrows</span></a>
+<a href="images/6_data_checks.jpg"><img loading="lazy" width="1456" height="819" src="images/6_data_checks.jpg" alt="Power BI page: data checks"><span>Data checks</span></a>
+</div>
+<div class="btns"><a href="https://github.com/lavanya6143/australian-home-loan-market">See the code on GitHub</a><a href="powerbi/Home_Loan_Market.pbix" download>Download the Power BI file</a></div>
+</section>
+</main>
+<footer><div class="wrap">
+<p>Made by <a href="https://lavanya6143.github.io">Lavanya Malavagoppa Gangadhara</a>, data analyst in Brisbane.</p>
+<p style="margin-top:8px">Source: Australian Prudential Regulation Authority (APRA), monthly authorised deposit-taking institution statistics, March 2019 to October 2026, <a href="https://creativecommons.org/licenses/by/3.0/au/">CC BY 3.0 AU</a>. The data was cleaned and reshaped. APRA does not endorse this work. Lenders that do not report to APRA are not included. This is not financial advice.</p>
+</div></footer>
+<div id="tip" role="status"></div>
+<script>
+const $=i=>document.getElementById(i),MN=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const mon=m=>MN[+m.slice(5)-1]+' '+m.slice(0,4),pc=(v,d=1)=>(v*100).toFixed(d)+'%',sg=(v,f)=>(v>=0?'+':'\u2212')+f(Math.abs(v));
+const bn=v=>v>=1e6?'$'+(v/1e6).toFixed(2)+'T':v>=1e5?'$'+(v/1e3).toFixed(0)+'B':v>=1e3?'$'+(v/1e3).toFixed(1)+'B':'$'+v.toLocaleString()+'M';
+const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;');
+const tip=$('tip');
+function show(e,h){tip.innerHTML=h;tip.style.opacity=1;const w=tip.offsetWidth;tip.style.left=Math.max(6,Math.min(innerWidth-w-6,e.clientX+14))+'px';tip.style.top=Math.max(6,e.clientY-tip.offsetHeight-12)+'px'}
+const hide=()=>tip.style.opacity=0;addEventListener('scroll',hide,{passive:true});
+let D,L,redraw=[];
+function ticks(a,b,n=4){const r=(b-a)/n,p=10**Math.floor(Math.log10(r)),s=[1,2,2.5,5,10].map(k=>k*p).find(k=>k>=r);const o=[];for(let v=Math.ceil(a/s-1e-9)*s;v<=b+s*1e-6;v+=s)o.push(v);return o}
+function line(el,series,{f,zero,start=0,tf=f,label}){
+  const W=Math.max(260,el.clientWidth),H=W<420?210:270,l=54,r=58,t=12,b=26,n=D.months.length;
+  const all=series.flatMap(s=>s.v.filter(x=>x!=null));let lo=zero?0:Math.min(...all),hi=Math.max(...all);if(!zero){const p=(hi-lo)*.08||1;lo-=p;hi+=p}
+  const x=i=>l+(i-start)/(n-1-start||1)*(W-l-r),y=v=>H-b-(v-lo)/(hi-lo||1)*(H-t-b);
+  let s=`<svg viewBox="0 0 ${W} ${H}" height="${H}" role="img" aria-label="${esc(label)}">`;
+  ticks(lo,hi).forEach(v=>s+=`<line x1="${l}" x2="${W-r}" y1="${y(v)}" y2="${y(v)}" stroke="var(--grid)"/><text x="${l-8}" y="${y(v)+4}" text-anchor="end">${tf(v)}</text>`);
+  const step=W<420?2:1;D.months.forEach((m,i)=>{if(i>=start&&m.endsWith('-01')&&(+m.slice(0,4))%step==0)s+=`<text x="${x(i)}" y="${H-6}" text-anchor="middle">${m.slice(0,4)}</text>`});
+  series.forEach(q=>{let d='',pen=0;q.v.forEach((v,i)=>{if(i<start)return;if(v==null){pen=0;return}d+=(pen?'L':'M')+x(i).toFixed(1)+' '+y(v).toFixed(1);pen=1});
+    let k=q.v.length-1;while(k>start&&q.v[k]==null)k--;
+    s+=`<path d="${d}" fill="none" stroke="${q.c}" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>`;
+    if(q.v[k]!=null)s+=`<circle cx="${x(k)}" cy="${y(q.v[k])}" r="4.5" fill="${q.c}" stroke="var(--card)" stroke-width="2"/><text class="val" x="${x(k)+9}" y="${y(q.v[k])+5}">${f(q.v[k])}</text>`});
+  s+=`<line class="ch" y1="${t}" y2="${H-b}" stroke="var(--mute)" visibility="hidden"/><rect x="${l}" y="0" width="${W-l-r}" height="${H}" fill="transparent"/></svg>`;
+  el.innerHTML=s;const sv=el.firstChild,c=sv.querySelector('.ch');
+  sv.onpointermove=e=>{const b=sv.getBoundingClientRect(),i=Math.max(start,Math.min(n-1,Math.round(start+((e.clientX-b.left)/b.width*W-l)/(W-l-r)*(n-1-start))));
+    c.setAttribute('x1',x(i));c.setAttribute('x2',x(i));c.setAttribute('visibility','visible');
+    show(e,`<b>${mon(D.months[i])}</b>`+series.map(q=>`<br>${q.n?esc(q.n)+': ':''}${q.v[i]==null?'no figure':f(q.v[i])}`).join(''))};
+  sv.onpointerleave=()=>{c.setAttribute('visibility','hidden');hide()};
+}
+function bars(el,rows,{f,label}){
+  const W=Math.max(280,el.clientWidth),nar=W<520,nw=nar?0:180,o=nar?20:0,h=nar?50:34,H=rows.length*h+4,mn=Math.min(0,...rows.map(r=>r.v)),mx=Math.max(0,...rows.map(r=>r.v));
+  const l=nw+(mn<0?62:8),r=62,k=(W-l-r)/(mx-mn||1),x0=l-mn*k;
+  let s=`<svg viewBox="0 0 ${W} ${H}" height="${H}" role="img" aria-label="${esc(label)}">`;
+  rows.forEach((q,i)=>{const y=i*h+6+o,w=Math.max(1,Math.abs(q.v)*k),R=Math.min(4,w),neg=q.v<0,x=x0;
+    const d=neg?`M${x} ${y}H${x-w+R}q${-R} 0 ${-R} ${R}V${y+22-R}q0 ${R} ${R} ${R}H${x}Z`:`M${x} ${y}H${x+w-R}q${R} 0 ${R} ${R}V${y+22-R}q0 ${R} ${-R} ${R}H${x}Z`;
+    const nm=q.n;
+    s+=`<g data-i="${i}"><rect x="0" y="${y-6-o}" width="${W}" height="${h}" fill="transparent"/><text class="nm" x="0" y="${nar?y-7:y+16}">${esc(nm)}</text><path d="${d}" fill="${q.c}"/><text class="val" x="${neg?x-w-7:x+w+7}" y="${y+16}" text-anchor="${neg?'end':'start'}">${f(q.v)}</text></g>`});
+  s+=rows.map((_,i)=>`<line x1="${x0}" x2="${x0}" y1="${i*h+o}" y2="${i*h+h}" stroke="var(--mute)"/>`).join('')+'</svg>';el.innerHTML=s;
+  el.querySelectorAll('g').forEach(g=>{g.onpointermove=e=>show(e,rows[g.dataset.i].t);g.onpointerleave=hide});
+}
+const METS={share:['Share won or lost','points of market share won or lost',r=>r.dS*100,v=>sg(v,x=>x.toFixed(2)),1],grow:['Yearly growth','growth in a year, with sold loans added back',r=>r.gr*100,v=>(v<0?'\u2212':'')+Math.abs(v).toFixed(1)+'%',1],part:['Part of all growth','part of all market growth',r=>r.pt*100,v=>(v<0?'\u2212':'')+Math.abs(v).toFixed(1)+'%',1],size:['Market share','share of all home loans',r=>r.s*100,v=>v.toFixed(1)+'%',0]};
+let yi,met='share',bank='Macquarie';
+function year(i){const p=i-12,T=D.mkt.h[i],P=D.mkt.h[p],sold=b=>D.sales.filter(s=>s.b==b&&D.months.indexOf(s.m)<=i&&D.months.indexOf(s.m)>p).reduce((a,s)=>a+s.a,0),TS=D.banks.reduce((a,b)=>a+sold(b.n),0);
+  const R=D.banks.filter(b=>b.h[i]>0).map(b=>{const h=b.h[i],o=b.h[p];return{n:b.n,h,s:h/T,dS:o==null?null:h/T-o/P,gr:o>0?(h-o+sold(b.n))/o:null,raw:o>0?h/o-1:null,pt:o==null?null:(h-o+sold(b.n))/(T-P+TS)}});
+  R.sort((a,b)=>b.h-a.h).forEach((r,k)=>r.rank=k+1);return R}
+function winners(){
+  const R=year(yi),top=R.slice(0,10),big=D.jumps.filter(j=>D.months.indexOf(j.m)<=yi&&D.months.indexOf(j.m)>yi-12).map(j=>j.b);
+  const w=R.filter(r=>r.dS!=null&&!big.includes(r.n)).sort((a,b)=>b.dS-a.dS)[0];
+  $('win').textContent=`${w.n} won the most share, leaving out mergers: ${sg(w.dS*100,x=>x.toFixed(2))} points in a year. It took ${pc(w.pt,0)} of all market growth.`;
+  const M=METS[met],rows=top.filter(r=>M[2](r)!=null&&!isNaN(M[2](r))).map(r=>{const v=M[2](r);return{n:r.n,v,c:M[4]?(v<0?'var(--down)':'var(--up)'):'var(--blue)',t:`<b>${esc(r.n)}</b><br>Home loans: ${bn(r.h)}<br>Market share: ${pc(r.s)}<br>Share change: ${sg(r.dS*100,x=>x.toFixed(2))} points<br>Growth, sales added back: ${pc(r.gr)}`}}).sort((a,b)=>b.v-a.v);
+  bars($('bars'),rows,{f:M[3],label:`${M[1]}, 10 biggest home lenders, 12 months to ${mon(D.months[yi])}`});
+  $('tbl').innerHTML='<table><tr><th>Bank</th><th>Rank</th><th>Home loans</th><th>Share</th><th>Share change (points)</th><th>Growth, sales added back</th><th>Part of growth</th></tr>'+top.map(r=>`<tr><td>${esc(r.n)}</td><td>${r.rank}</td><td>${bn(r.h)}</td><td>${pc(r.s)}</td><td>${sg(r.dS*100,x=>x.toFixed(2))}</td><td>${pc(r.gr)}</td><td>${pc(r.pt)}</td></tr>`).join('')+'</table>';
+  document.querySelectorAll('#met button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k==met));
+}
+function profile(reset){
+  const b=D.banks.find(x=>x.n==bank),r=year(L).find(x=>x.n==bank),mg=D.mkt.h[L]/D.mkt.h[L-12]-1,g=v=>v>=0?'grew':'shrank';
+  $('bsay').textContent=r.raw==null?`${bank} has no home loan figure from a year ago to compare with.`:`${bank} ${g(r.raw)} ${pc(Math.abs(r.raw))} in a year. The whole market grew ${pc(mg)}.`;
+  $('facts').innerHTML=[[bn(r.h),'home loans'],[r.s<.001?'under 0.1%':pc(r.s),'market share'],[r.rank,'rank'],[r.dS==null?'n/a':sg(r.dS*100,x=>x.toFixed(2)),'share change in a year (points)']].map(x=>`<div><strong>${x[0]}</strong><span>${x[1]}</span></div>`).join('');
+  const s0=b.h.findIndex(v=>v>0),st=s0;$('gt').textContent=`Growth since ${mon(D.months[st])} (start = 100)`;$('kn').textContent=bank;
+  line($('growth'),[{n:'All banks',c:'var(--mute)',v:D.mkt.h.map(v=>v/D.mkt.h[st]*100)},{n:bank,c:'var(--blue)',v:b.h.map(v=>v==null?null:v/b.h[st]*100)}],{f:v=>v.toFixed(0),start:st,label:`Growth of ${bank} and all banks`});
+  if(reset)$('wi').value=Math.max(-10,Math.min(30,Math.round((r.raw??mg)*100)));
+  what(r,mg)}
+function what(r,mg){r=r||year(L).find(x=>x.n==bank);mg=mg??D.mkt.h[L]/D.mkt.h[L-12]-1;const w=$('wi').value/100,n=r.h*(1+w),o=(D.mkt.h[L]-r.h)*(1+mg);
+  $('wv').textContent=(w<0?'\u2212':'')+Math.abs(w*100).toFixed(0)+'%';$('ws').textContent=pc(n/(n+o),n/(n+o)<.01?2:1);$('wn').textContent=`market share in 12 months, if all other banks grow ${pc(mg)}. It is ${pc(r.s,r.s<.01?2:1)} now.`}
+function market(){const M=D.mkt,B4=D.banks.filter(b=>b.g=='Big 4'),c='var(--blue)';
+  line($('m1'),[{c,v:M.h}],{f:v=>'$'+(v/1e6).toFixed(2)+'T',tf:v=>'$'+(v/1e6).toFixed(1)+'T',zero:1,label:'Home loans held by banks by month'});
+  line($('m2'),[{c,v:M.h.map((t,i)=>B4.reduce((a,b)=>a+b.h[i],0)/t*100)}],{f:v=>v.toFixed(1)+'%',tf:v=>v.toFixed(0)+'%',label:'Big 4 share by month'});
+  line($('m3'),[{c,v:M.i.map((t,i)=>t/M.h[i]*100)}],{f:v=>v.toFixed(1)+'%',tf:v=>v.toFixed(0)+'%',label:'Investor share by month'});
+  line($('m4'),[{c,v:M.l.map((t,i)=>t/M.d[i]*100)}],{f:v=>'$'+v.toFixed(0),label:'Loans for every 100 dollars of deposits by month'});
+  const w=year(L).find(r=>r.n=='Westpac'),q=(n,v,c)=>({n,v:v*100,c,t:`<b>${n}</b><br>${pc(v)} in a year`});
+  bars($('wbc'),[q('Growth in the data',w.raw,'var(--mute)'),q('Sold loans added back',w.gr,'var(--blue)')],{f:v=>v.toFixed(1)+'%',label:'Westpac yearly growth with and without the RAMS sale'})}
+fetch('web/market.json').then(r=>r.json()).then(d=>{D=d;L=D.months.length-1;yi=L;
+  const ys=[];D.months.forEach((m,i)=>{if(i>=12&&(m.endsWith('-12')||i==L))ys.push(i)});
+  $('yr').innerHTML=ys.reverse().map(i=>`<option value="${i}">${mon(D.months[i])}</option>`).join('');
+  $('met').innerHTML=Object.entries(METS).map(([k,m])=>`<button type="button" data-k="${k}">${m[0]}</button>`).join('');
+  const now=year(L);$('bk').innerHTML='<optgroup label="10 biggest">'+now.slice(0,10).map(r=>`<option>${esc(r.n)}</option>`).join('')+'</optgroup><optgroup label="Others, A to Z">'+now.slice(10).map(r=>r.n).sort().map(n=>`<option>${esc(n)}</option>`).join('')+'</optgroup>';$('bk').value=bank;
+  $('jt').innerHTML='<tr><th>Month</th><th class="l">Bank</th><th>Change</th><th class="l">What happened</th></tr>'+D.jumps.map(j=>`<tr><td>${mon(j.m)}</td><td class="l">${esc(j.b)}</td><td>${sg(j.c,bn)}</td><td class="wr">${esc(j.e)}</td></tr>`).join('');
+  $('yr').onchange=e=>{yi=+e.target.value;winners()};$('met').onclick=e=>{const b=e.target.closest('button');if(b){met=b.dataset.k;winners()}};
+  $('bk').onchange=e=>{bank=e.target.value;profile(1)};$('wi').oninput=()=>what();
+  const all=()=>{winners();profile();market()};winners();profile(1);market();let w=innerWidth,t;addEventListener('resize',()=>{if(innerWidth!=w){w=innerWidth;clearTimeout(t);t=setTimeout(all,120)}});
+}).catch(()=>{$('win').textContent='The data did not load. Please refresh the page.'});
+</script>
+</body>
+</html>
